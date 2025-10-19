@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction à l'IA</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+    <div class="intro-container">
+        <h1>Bienvenue dans le monde de l'Intelligence Artificielle!</h1>
+        <div class="video-wrapper">
+            <video id="intro-video" controls>
+                <source src="../assets/video/intro.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+            </video>
+        </div>
+        <div class="robot-speech">
+            <img src="path/to/robot-image.png" alt="Robot" class="robot-image">
+            <audio id="robot-audio" src="../assets/audio/robot-speech.mp3" preload="auto"></audio>
+            <button id="play-speech">Écouter le Robot</button>
+        </div>
+        <div class="navigation">
+            <button id="start-learning">Commencer l'apprentissage</button>
+        </div>
+    </div>
+
+    <script src="scripts/audio-manager.js"></script>
+    <script>
+        document.getElementById('play-speech').addEventListener('click', function() {
+            const audio = document.getElementById('robot-audio');
+            audio.play();
+        });
+
+        document.getElementById('start-learning').addEventListener('click', function() {
+            window.location.href = 'index.html'; // Redirige vers la page principale
+        });
+    </script>
+</body>
+</html>

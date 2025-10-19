@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Qodo Kids — Learn AI</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="logo">Qodo Kids</div>
+      <nav class="nav">
+        <button id="btn-lessons" class="nav-btn">Lessons</button>
+        <button id="btn-quiz" class="nav-btn">Quiz</button>
+        <button id="btn-games" class="nav-btn">Games</button>
+      </nav>
+    </header>
+
+    <section id="landing" class="panel active">
+      <div class="hero">
+        <img src="assets/robot.png" alt="Robot" class="robot" />
+        <div class="hero-text">
+          <h1>Hello, young tech explorers!</h1>
+          <p>Learn how AI learns, plays and helps — with fun games and quizzes.</p>
+          <div class="hero-actions">
+            <button id="play-intro" class="primary">Play Intro</button>
+            <button id="speak-intro" class="secondary">Hear Robot</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" class="panel">
+      <h2>Lessons</h2>
+      <div class="lesson-card">
+        <h3>What is AI?</h3>
+        <p>AI is a super-smart computer brain that can learn from examples and help people solve problems.</p>
+        <button class="toast-btn" data-message="AI learns from examples called 'data'!">Did you know?</button>
+      </div>
+      <div class="lesson-card">
+        <h3>How do machines learn?</h3>
+        <p>They look at many examples and find patterns. That's called training a model.</p>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <h2>Quiz — Try these</h2>
+      <div id="quiz-area" class="quiz-area"></div>
+      <div id="quiz-controls" class="quiz-controls">
+        <button id="quiz-start" class="primary">Start Quiz</button>
+        <div id="quiz-result" class="quiz-result"></div>
+      </div>
+    </section>
+
+    <section id="games" class="panel">
+      <h2>Games</h2>
+      <div class="game-area">
+        <h3>Memory Match</h3>
+        <div id="memory-board" class="memory-board"></div>
+        <div class="game-controls">
+          <button id="restart-memory" class="primary">Restart</button>
+          <div id="memory-score" class="memory-score">Matches: 0</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">Made for curious kids • Friendly robot voice included</footer>
+  </main>
+
+  <!-- Intro video modal -->
+  <div id="intro-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-inner">
+      <video id="intro-video" controls playsinline>
+        <source src="assets/robot_intro.mp4" type="video/mp4">
+        Your browser doesn't support video. Place your robot video in assets/robot_intro.mp4
+      </video>
+      <button id="close-intro" class="modal-close">✕</button>
+    </div>
+  </div>
+
+  <script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Elements - AI Course for Kids</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4a69bd 0%, #6b48a1 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .module-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #d185e0 0%, #e84c60 100%);
+            color: #fff;
+        }
+
+        .module-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .robot-video {
+            display: block;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .robot-wave {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            background: url('https://via.placeholder.com/150?text=Robot') no-repeat center;
+            background-size: contain;
+            animation: wave 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .shape-game {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .shape {
+            width: 80px;
+            height: 80px;
+            margin: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid #fff;
+        }
+
+        .shape:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .circle { border-radius: 50%; background: #e63946; }
+        .square { background: #1d9b97; }
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 80px solid #2b6cb0;
+            background: none;
+            border-top: none;
+        }
+
+        .drop-zone {
+            width: 120px;
+            height: 120px;
+            border: 3px dashed #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .drop-zone.highlight {
+            background: rgba(255,255,255,0.3);
+            border-style: solid;
+        }
+
+        .learning-brain {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background: url('https://via.placeholder.com/200?text=Brain') no-repeat center;
+            background-size: contain;
+            animation: pulse 1.5s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .vision-demo {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 20px auto;
+            background: #2d3748;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: #00cc00;
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { left: 0; }
+            100% { left: 100%; }
+        }
+
+        .detected-object {
+            position: absolute;
+            border: 2px solid #00cc00;
+            border-radius: 5px;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .interactive-btn {
+            background: linear-gradient(45deg, #4a69bd, #6b48a1);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .interactive-btn:active {
+            transform: translateY(0);
+        }
+
+        .quiz-container {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.3);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .quiz-option.correct {
+            background: #38a169;
+        }
+
+        .quiz-option.incorrect {
+            background: #c53030;
+        }
+
+        .color-game {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .color-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .shape-game, .color-game {
+                flex-direction: column;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Interactive Elements - AI Course for Kids 🎮</h1>
+
+        <!-- Module 1: Introduction to AI -->
+        <div class="module-section">
+            <h2 class="module-title">Module 1 - What is AI?</h2>
+            <video class="robot-video" controls>
+                <source src="assets/robot-speaking.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p style="text-align: center; font-size: 1.2em;">Meet our friendly AI robot! Watch the video to hear it say hello in a British accent!</p>
+            <button class="interactive-btn" onclick="robotSayHello()">Say Hello with the Robot!</button>
+            <button class="interactive-btn" onclick="showAIExamples()">Discover AI Examples</button>
+        </div>
+
+        <!-- Module 2: How AI Learns -->
+        <div class="module-section" style="background: linear-gradient(45deg, #81d4fa 0%, #f687b3 100%);">
+            <h2 class="module-title">Module 2 - How Does AI Learn?</h2>
+            <div class="learning-brain" onclick="brainLearns()"></div>
+            <p style="text-align: center; font-size: 1.2em;">Click the brain to see how AI learns!</p>
+            
+            <!-- Shape Sorting Game -->
+            <div class="quiz-container">
+                <div class="quiz-question">🎯 Shape Sorting Game: Drag each shape to the right category!</div>
+                <div class="shape-game">
+                    <div class="shape circle" draggable="true" data-shape="circle"></div>
+                    <div class="shape square" draggable="true" data-shape="square"></div>
+                    <div class="shape triangle" draggable="true" data-shape="triangle"></div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                    <div class="drop-zone" data-target="circle">Circles</div>
+                    <div class="drop-zone" data-target="square">Squares</div>
+                    <div class="drop-zone" data-target="triangle">Triangles</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3: Types of AI -->
+        <div class="module-section" style="background: linear-gradient(45deg, #feb2b2 0%, #ed64a6 100%);">
+            <h2 class="module-title">Module 3 - Different Types of AI</h2>
+            
+            <!-- Computer Vision Demo -->
+            <div class="vision-demo">
+                <div class="scanning-line"></div>
+                <div class="detected-object" style="top: 50px; left: 100px; width: 60px; height: 40px;"></div>
+                <div class="detected-object" style="top: 120px; left: 200px; width: 50px; height: 50px;"></div>
+            </div>
+            <p style="text-align: center; font-size: 1.2em;">AI scans and detects objects!</p>
+            
+            <button class="interactive-btn" onclick="demonstrateVision()">Test Computer Vision</button>
+            <button class="interactive-btn" onclick="demonstrateLanguage()">Test Language Processing</button>
+        </div>
+
+        <!-- Module 4: AI and Creativity -->
+        <div class="module-section" style="background: linear-gradient(45deg, #9f7aea 0%, #ed64a6 100%);">
+            <h2 class="module-title">Module 4 - AI and Creativity</h2>
+            <button class="interactive-btn" onclick="createWithAI()">Create with AI</button>
+            <button class="interactive-btn" onclick="generateStory()">Generate a Story</button>
+            <button class="interactive-btn" onclick="makeMusic()">Compose Music</button>
+        </div>
+
+        <!-- Module 5: Safety -->
+        <div class="module-section" style="background: linear-gradient(45deg, #f56565 0%, #f6ad55 100%);">
+            <h2 class="module-title">Module 5 - AI and Safety</h2>
+            
+            <!-- Safety Quiz -->
+            <div class="quiz-container">
+                <div class="quiz-question">🛡️ What would you do if a robot asks for your address?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" onclick="checkAnswer(this, false)">I give it my address</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, true)">I don’t answer and ask my parents</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false)">I give a fake address</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 6: Mini-Project -->
+        <div class="module-section" style="background: linear-gradient(45deg, #48bb78 0%, #4c51bf 100%);">
+            <h2 class="module-title">Module 6 - Create a Mini-Project</h2>
+            <button class="interactive-btn" onclick="startProject()">Start My Project</button>
+            <button class="interactive-btn" onclick="testRobot()">Test My Robot</button>
+        </div>
+
+        <!-- Module 7: Future of AI -->
+        <div class="module-section" style="background: linear-gradient(45deg, #ed64a6 0%, #d69e2e 100%);">
+            <h2 class="module-title">Module 7 - The Future of AI</h2>
+            <button class="interactive-btn" onclick="imagineFuture()">Imagine the Future</button>
+            <button class="interactive-btn" onclick="drawFuture()">Draw My World in 2050</button>
+        </div>
+
+        <!-- Module 8: Color Match Game -->
+        <div class="module-section" style="background: linear-gradient(45deg, #68d391 0%, #3182ce 100%);">
+            <h2 class="module-title">Module 8 - Color Match Game</h2>
+            <p style="text-align: center; font-size: 1.2em;">Click the colour that matches the word!</p>
+            <div class="color-game">
+                <div class="color-box" style="background: #e63946;" data-color="red"></div>
+                <div class="color-box" style="background: #2b6cb0;" data-color="blue"></div>
+                <div class="color-box" style="background: #38a169;" data-color="green"></div>
+            </div>
+            <p id="color-word" style="text-align: center; font-size: 1.5em; margin-top: 20px;">Red</p>
+        </div>
+    </div>
+
+    <script>
+        function robotSayHello() {
+            alert("🤖 Hello, mate! I'm your friendly AI robot, here to teach you awesome stuff about artificial intelligence in a proper British way!");
+        }
+
+        function showAIExamples() {
+            alert("🎮 AI is everywhere: in your video games, on your phone with Siri, in photo filters, and even in smart cars!");
+        }
+
+        function brainLearns() {
+            alert("🧠 My brain learns by looking at loads of examples! The more cat pictures I see, the better I get at spotting cats!");
+        }
+
+        function demonstrateVision() {
+            alert("👁️ AI vision can see and recognise objects, faces, and even read text in pictures!");
+        }
+
+        function demonstrateLanguage() {
+            alert("💬 AI language can understand what you say, translate languages, and even write stories!");
+        }
+
+        function createWithAI() {
+            alert("🎨 With AI, you can create amazing drawings just by describing what you want with words!");
+        }
+
+        function generateStory() {
+            alert("📚 AI can help you write fantastic stories! Give it a start, and it’ll carry on the adventure!");
+        }
+
+        function makeMusic() {
+            alert("🎵 AI can compose music! Tell it if you want something cheerful, mysterious, or adventurous!");
+        }
+
+        function checkAnswer(button, isCorrect) {
+            if (isCorrect) {
+                button.classList.add('correct');
+                setTimeout(() => alert("✅ Brilliant! That’s the right answer! Never share personal information."), 100);
+            } else {
+                button.classList.add('incorrect');
+                setTimeout(() => alert("❌ Oops! Always ask your parents before sharing any information."), 100);
+            }
+        }
+
+        function startProject() {
+            alert("🚀 Ace! Let’s build a robot that sorts fruits! First, let’s collect pictures of apples and bananas!");
+        }
+
+        function testRobot() {
+            alert("🧪 Let’s test our robot! Show it a new fruit picture and see if it guesses right!");
+        }
+
+        function imagineFuture() {
+            alert("🔮 By 2050, AI could help doctors, protect the planet, and make our cities smarter!");
+        }
+
+        function drawFuture() {
+            alert("✏️ Draw your ideal world with AI! Maybe robots planting trees or houses that adapt to your needs!");
+        }
+
+        let draggedElement = null;
+
+        document.querySelectorAll('.shape').forEach(shape => {
+            shape.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                this.style.opacity = '0.5';
+            });
+
+            shape.addEventListener('dragend', function(e) {
+                this.style.opacity = '1';
+            });
+        });
+
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('highlight');
+            });
+
+            zone.addEventListener('dragleave', function(e) {
+                this.classList.remove('highlight');
+            });
+
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('highlight');
+                
+                if (draggedElement && draggedElement.dataset.shape === this.dataset.target) {
+                    this.appendChild(draggedElement);
+                    alert("🎉 Brilliant! You placed the shape in the right spot!");
+                } else {
+                    alert("🤔 Oops! Try again, that shape doesn’t belong here!");
+                }
+            });
+        });
+
+        const colors = ['red', 'blue', 'green'];
+        let currentColor = colors[Math.floor(Math.random() * colors.length)];
+        document.getElementById('color-word').textContent = currentColor;
+
+        document.querySelectorAll('.color-box').forEach(box => {
+            box.addEventListener('click', function() {
+                if (this.dataset.color === currentColor) {
+                    alert("🎉 Spot on! You matched the colour!");
+                    currentColor = colors[Math.floor(Math.random() * colors.length)];
+                    document.getElementById('color-word').textContent = currentColor;
+                } else {
+                    alert("🤔 Not quite! Try picking the colour that matches the word!");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

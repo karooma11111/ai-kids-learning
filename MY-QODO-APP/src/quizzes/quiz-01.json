@@ -1,0 +1,55 @@
+{
+  "quizTitle": "Introduction to Artificial Intelligence",
+  "questions": [
+    {
+      "question": "What does AI stand for?",
+      "options": [
+        "Artificial Intelligence",
+        "Automated Information",
+        "Advanced Integration",
+        "Artificial Interaction"
+      ],
+      "correctAnswer": "Artificial Intelligence"
+    },
+    {
+      "question": "Which of the following is a common application of AI?",
+      "options": [
+        "Self-driving cars",
+        "Word processing",
+        "Web browsing",
+        "Spreadsheet calculations"
+      ],
+      "correctAnswer": "Self-driving cars"
+    },
+    {
+      "question": "What is machine learning?",
+      "options": [
+        "A type of AI that allows systems to learn from data",
+        "A method of programming computers",
+        "A way to create robots",
+        "A type of video game"
+      ],
+      "correctAnswer": "A type of AI that allows systems to learn from data"
+    },
+    {
+      "question": "Which of these is NOT a type of AI?",
+      "options": [
+        "Narrow AI",
+        "General AI",
+        "Super AI",
+        "Quantum AI"
+      ],
+      "correctAnswer": "Quantum AI"
+    },
+    {
+      "question": "What is the purpose of AI?",
+      "options": [
+        "To perform tasks that typically require human intelligence",
+        "To replace humans in all jobs",
+        "To create video games",
+        "To manage social media accounts"
+      ],
+      "correctAnswer": "To perform tasks that typically require human intelligence"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "lessonTitle": "How Models Learn",
+  "lessonDescription": "In this lesson, children will learn about the basic concepts of how artificial intelligence models learn from data. They will explore different types of learning, including supervised and unsupervised learning.",
+  "learningObjectives": [
+    "Understand the concept of training data.",
+    "Differentiate between supervised and unsupervised learning.",
+    "Recognize the importance of data quality in AI."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "value": "Artificial Intelligence (AI) models learn from data. Just like how we learn from our experiences, AI models improve their performance by analyzing data."
+    },
+    {
+      "type": "text",
+      "value": "There are two main types of learning: supervised learning and unsupervised learning."
+    },
+    {
+      "type": "image",
+      "src": "assets/images/supervised_vs_unsupervised.png",
+      "alt": "Supervised vs Unsupervised Learning"
+    },
+    {
+      "type": "text",
+      "value": "In supervised learning, the model is trained on labeled data, which means that the data comes with the correct answers. For example, if we want to teach a model to recognize cats and dogs, we would provide it with many pictures of cats and dogs along with labels indicating which is which."
+    },
+    {
+      "type": "text",
+      "value": "In unsupervised learning, the model is given data without any labels. It tries to find patterns and relationships in the data on its own. For example, it might group similar pictures together without knowing what they are."
+    }
+  ],
+  "activities": [
+    {
+      "type": "game",
+      "title": "Data Detective",
+      "description": "Help the robot classify different animals based on their features. Drag and drop the animals into the correct categories."
+    },
+    {
+      "type": "quiz",
+      "title": "Learning Check",
+      "questions": [
+        {
+          "question": "What is supervised learning?",
+          "options": [
+            "Learning from unlabeled data",
+            "Learning from labeled data",
+            "Learning without any data"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Why is data quality important in AI?",
+          "options": [
+            "It helps the model learn better",
+            "It makes the model faster",
+            "It doesn't matter"
+          ],
+          "correctAnswer": 0
+        }
+      ]
+    }
+  ],
+  "conclusion": "Understanding how models learn is crucial for grasping the basics of AI. Remember, the better the data, the better the learning!"
+}

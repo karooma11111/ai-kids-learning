@@ -1,0 +1,40 @@
+{
+  "lessonTitle": "Introduction to Artificial Intelligence",
+  "lessonDescription": "This lesson introduces the concept of Artificial Intelligence (AI) to children. It covers the basics of what AI is, how it works, and its applications in everyday life.",
+  "video": {
+    "src": "assets/video/intro.mp4",
+    "description": "An engaging video that explains the fundamentals of AI."
+  },
+  "robot": {
+    "speech": "Hello kids! Welcome to the world of Artificial Intelligence! Today, we will explore what AI is and how it helps us in our daily lives. Are you ready to learn and have some fun?",
+    "audioSrc": "assets/audio/robot-speech.mp3"
+  },
+  "content": [
+    {
+      "type": "text",
+      "value": "Artificial Intelligence is a branch of computer science that aims to create machines that can think and learn like humans."
+    },
+    {
+      "type": "text",
+      "value": "AI can be found in many places, such as voice assistants, recommendation systems, and even in games!"
+    },
+    {
+      "type": "interactive",
+      "value": "Let's play a quick game to see how AI can recognize patterns!"
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "question": "What does AI stand for?",
+        "options": ["Artificial Intelligence", "Automated Interface", "Artificial Interaction"],
+        "correctAnswer": "Artificial Intelligence"
+      },
+      {
+        "question": "Which of the following is an example of AI?",
+        "options": ["A calculator", "A voice assistant", "A paper clip"],
+        "correctAnswer": "A voice assistant"
+      }
+    ]
+  }
+}

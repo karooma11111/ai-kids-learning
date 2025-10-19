@@ -1,0 +1,55 @@
+{
+  "quizTitle": "Quiz on Artificial Intelligence",
+  "questions": [
+    {
+      "question": "What does AI stand for?",
+      "options": [
+        "Artificial Intelligence",
+        "Automated Information",
+        "Advanced Integration",
+        "Artificial Integration"
+      ],
+      "correctAnswer": "Artificial Intelligence"
+    },
+    {
+      "question": "Which of the following is a type of AI?",
+      "options": [
+        "Machine Learning",
+        "Deep Learning",
+        "Natural Language Processing",
+        "All of the above"
+      ],
+      "correctAnswer": "All of the above"
+    },
+    {
+      "question": "What is the main goal of AI?",
+      "options": [
+        "To create robots",
+        "To simulate human intelligence",
+        "To replace humans",
+        "To automate tasks"
+      ],
+      "correctAnswer": "To simulate human intelligence"
+    },
+    {
+      "question": "Which of these is an example of AI in everyday life?",
+      "options": [
+        "Voice assistants like Siri and Alexa",
+        "Online shopping recommendations",
+        "Self-driving cars",
+        "All of the above"
+      ],
+      "correctAnswer": "All of the above"
+    },
+    {
+      "question": "What is a neural network?",
+      "options": [
+        "A type of computer network",
+        "A system that mimics the human brain",
+        "A social network",
+        "A type of database"
+      ],
+      "correctAnswer": "A system that mimics the human brain"
+    }
+  ]
+}

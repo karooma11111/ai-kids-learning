@@ -1,0 +1,42 @@
+{
+  "userId": "unique_user_id",
+  "progress": {
+    "lessonsCompleted": [
+      {
+        "lessonId": "lesson-01-intro-to-ai",
+        "completed": true,
+        "score": 95
+      },
+      {
+        "lessonId": "lesson-02-how-models-learn",
+        "completed": false,
+        "score": null
+      }
+    ],
+    "quizzesTaken": [
+      {
+        "quizId": "quiz-01",
+        "score": 80,
+        "completed": true
+      },
+      {
+        "quizId": "quiz-02",
+        "score": null,
+        "completed": false
+      }
+    ],
+    "gamesPlayed": [
+      {
+        "gameId": "memory-game",
+        "bestScore": 150,
+        "completed": true
+      },
+      {
+        "gameId": "drag-drop-game",
+        "bestScore": null,
+        "completed": false
+      }
+    ]
+  },
+  "lastAccessed": "2023-10-01T12:00:00Z"
+}

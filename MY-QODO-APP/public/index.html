@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY QODO APP</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <script src="scripts/app.js" defer></script>
+    <script src="scripts/router.js" defer></script>
+    <script src="scripts/animations.js" defer></script>
+    <script src="scripts/audio-manager.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Bienvenue dans MY QODO APP</h1>
+    </header>
+    <main>
+        <section id="intro">
+            <h2>Introduction à l'Intelligence Artificielle</h2>
+            <div id="video-container">
+                <video controls>
+                    <source src="../assets/video/intro.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo.
+                </video>
+            </div>
+            <div id="robot-container">
+                <!-- Robot component will be loaded here -->
+            </div>
+        </section>
+        <section id="lessons">
+            <h2>Leçons</h2>
+            <div id="lesson-list">
+                <!-- Lessons will be dynamically loaded here -->
+            </div>
+        </section>
+        <section id="quizzes">
+            <h2>Quiz</h2>
+            <div id="quiz-list">
+                <!-- Quizzes will be dynamically loaded here -->
+            </div>
+        </section>
+        <section id="games">
+            <h2>Jeux</h2>
+            <div id="game-list">
+                <!-- Games will be dynamically loaded here -->
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 MY QODO APP. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

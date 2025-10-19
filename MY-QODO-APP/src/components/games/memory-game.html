@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/animations.css">
+    <script src="memory-game.js" defer></script>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Memory Game</h1>
+        <p>Test your memory by matching pairs of cards!</p>
+        <div class="grid" id="game-grid"></div>
+        <button id="restart-button">Restart Game</button>
+        <div id="score-board">
+            <p>Score: <span id="score">0</span></p>
+            <p>Moves: <span id="moves">0</span></p>
+        </div>
+    </div>
+    <script>
+        // Initialize the game
+        document.addEventListener('DOMContentLoaded', () => {
+            const gameGrid = document.getElementById('game-grid');
+            const scoreDisplay = document.getElementById('score');
+            const movesDisplay = document.getElementById('moves');
+            const restartButton = document.getElementById('restart-button');
+
+            // Game logic will be implemented in memory-game.js
+            initializeGame(gameGrid, scoreDisplay, movesDisplay);
+
+            restartButton.addEventListener('click', () => {
+                resetGame(gameGrid, scoreDisplay, movesDisplay);
+            });
+        });
+    </script>
+</body>
+</html>

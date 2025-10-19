@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/animations.css">
+    <title>Lesson Player</title>
+</head>
+<body>
+    <div class="lesson-container">
+        <h1 id="lesson-title">Titre de la leçon</h1>
+        <div id="lesson-content" class="content-area">
+            <!-- Le contenu de la leçon sera chargé ici -->
+        </div>
+        <div class="navigation">
+            <button id="prev-lesson" class="nav-button">Leçon Précédente</button>
+            <button id="next-lesson" class="nav-button">Leçon Suivante</button>
+        </div>
+        <div id="quiz-section" class="quiz-area">
+            <!-- Le quiz sera chargé ici -->
+        </div>
+    </div>
+    <script src="../../scripts/app.js"></script>
+    <script src="../../scripts/router.js"></script>
+    <script src="../../components/quiz-widget/quiz.js"></script>
+    <script src="../../components/lesson-player/lesson-player.js"></script>
+</body>
+</html>

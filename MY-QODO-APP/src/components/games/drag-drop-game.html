@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Drag and Drop - Apprendre l'IA</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/animations.css">
+    <script src="../../scripts/animations.js" defer></script>
+    <script src="drag-drop-game.js" defer></script>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Jeu de Drag and Drop</h1>
+        <p>Faites glisser les éléments dans les bonnes catégories pour apprendre l'intelligence artificielle !</p>
+        <div class="drop-area">
+            <div class="category" id="category-ai">Intelligence Artificielle</div>
+            <div class="category" id="category-non-ai">Non IA</div>
+        </div>
+        <div class="draggable-items">
+            <div class="draggable" draggable="true" id="item-1">Robot</div>
+            <div class="draggable" draggable="true" id="item-2">Chatbot</div>
+            <div class="draggable" draggable="true" id="item-3">Chien</div>
+            <div class="draggable" draggable="true" id="item-4">Voiture</div>
+        </div>
+        <div class="result-message" id="result-message"></div>
+    </div>
+    <audio id="success-sound" src="../../assets/audio/success.mp3"></audio>
+    <audio id="failure-sound" src="../../assets/audio/failure.mp3"></audio>
+</body>
+</html>

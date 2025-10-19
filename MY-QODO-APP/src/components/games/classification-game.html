@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification Game</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/animations.css">
+    <script src="../../scripts/animations.js" defer></script>
+    <script src="classification-game.js" defer></script>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Classification Game</h1>
+        <p>Help the robot classify the objects!</p>
+        <div id="game-area">
+            <div class="object" data-type="animal">🐶</div>
+            <div class="object" data-type="vehicle">🚗</div>
+            <div class="object" data-type="fruit">🍎</div>
+            <div class="object" data-type="animal">🐱</div>
+            <div class="object" data-type="vehicle">🚲</div>
+            <div class="object" data-type="fruit">🍌</div>
+        </div>
+        <div id="classification-area">
+            <h2>Classify the objects:</h2>
+            <div class="classification" data-type="animal">Animals</div>
+            <div class="classification" data-type="vehicle">Vehicles</div>
+            <div class="classification" data-type="fruit">Fruits</div>
+        </div>
+        <button id="submit-button">Submit</button>
+        <div id="result-message"></div>
+    </div>
+</body>
+</html>

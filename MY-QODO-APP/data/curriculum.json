@@ -1,0 +1,40 @@
+{
+  "curriculum": [
+    {
+      "lessonId": "lesson-01",
+      "title": "Introduction to AI",
+      "description": "This lesson introduces the concept of Artificial Intelligence, its history, and its applications.",
+      "content": [
+        {
+          "type": "text",
+          "value": "Artificial Intelligence (AI) refers to the simulation of human intelligence in machines."
+        },
+        {
+          "type": "video",
+          "src": "assets/video/intro.mp4"
+        },
+        {
+          "type": "interactive",
+          "value": "What do you think AI can do?"
+        }
+      ],
+      "quizId": "quiz-01"
+    },
+    {
+      "lessonId": "lesson-02",
+      "title": "How Models Learn",
+      "description": "This lesson explains how AI models learn from data and improve over time.",
+      "content": [
+        {
+          "type": "text",
+          "value": "AI models learn by analyzing data and finding patterns."
+        },
+        {
+          "type": "interactive",
+          "value": "Can you think of an example where AI learns from data?"
+        }
+      ],
+      "quizId": "quiz-02"
+    }
+  ]
+}
